@@ -1,0 +1,23 @@
+# calibracion.txt - lo lee el orquestador al arrancar (no hace falta recompilar).
+# Para cambiarlo usa:  python3 calibrar.py   (revisa el error antes de guardar)
+#
+# punto  x_camara y_camara   X_robot Y_robot
+#   cámara frontal en px (foto 1920x1080, origen ABAJO a la izquierda, como test_vision)
+#   robot BASE en mm. Se usan los primeros 4 puntos para el ajuste, como AffineTrans.cpp;
+#   los otros 2 sirven para medir el error.
+punto 675.04 745.7   256.7 -47.2
+punto 1610.8 1040   173.3 245.8
+punto 1396.1 331.09   379.2 163.8
+punto 962.29 510.32   328.1 38.4
+punto 218.23 149.97   415.8 -182.8
+punto 57.875 815.97   219.7 -244.7
+
+# Z para agarrar cada tipo de ficha (mm)
+z_ficha G 11
+z_ficha M 5.7
+z_ficha P 1.5
+
+# Z de cada base para dejar la ficha (mm)
+z_base BigC 70
+z_base MediumC 50
+z_base SmallC 40
