@@ -6,29 +6,29 @@ tamaños y forma 3D) en la página `http://10.42.0.1:8080`.
 
 ```
 estereo_gmp/
-├── include/estereo.h        ← lo único que incluyes en tu C++
+├── include/estereo.h        Grapper para importar en el Orquestador
 ├── src/                     estereo.c (pide las fotos, llama a la visión, publica)
-├── generado/                visión estéreo generada por MATLAB Coder (no editar)
-├── python/pedir_imagenes.py lo lanza estereo.c (no hace falta tocarlo)
+├── generado/                visión estéreo generada por MATLAB Coder 
+├── python/pedir_imagenes.py lo lanza estereo.c 
 ├── camaras/                 servidor de las cámaras (iniciar.py + servidor.py)
 ├── ejemplo/main.cpp         ejemplo de uso
 ├── CMakeLists.txt           para add_subdirectory()
-└── compilar.sh              sin CMake: lib/libestereo_gmp.a + ejemplo
+└── compilar.sh              sin CMake
 ```
 
-## Una vez en la Raspberry Pi
+## Raspberry Pi
 
 ```bash
 sudo apt install build-essential cmake python3-pil
 ```
 
-Y deja corriendo el servidor de las cámaras (en otra terminal):
+Y dejar corriendo el servidor de las cámaras (en otra terminal):
 
 ```bash
 cd estereo_gmp/camaras && python3 iniciar.py
 ```
 
-## En tu código C++
+## En el código C++
 
 ```cpp
 #include "estereo.h"
@@ -42,7 +42,7 @@ int n = estereo_gmp(&cfg, tipos, error, sizeof error);
 // orden: primero la más cercana; misma altura -> primero la de la derecha
 ```
 
-## Compilar tu programa
+## Compilacion
 
 **Con CMake** (recomendado): copia la carpeta `estereo_gmp` dentro de tu proyecto y en
 tu `CMakeLists.txt`:
