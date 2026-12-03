@@ -45,13 +45,13 @@ using namespace std::chrono_literals;
 #define DIR_FOTOS "."
 #endif
 
-// ---------- Tipos de ficha: índice = orden de las bases en la visión frontal ----------
+// Tipos de ficha: índice = orden de las bases en la visión frontal 
 constexpr const char* kTipo[3] = {"BigC", "MediumC", "SmallC"};
 constexpr const char* kNombre[3] = {"grande", "mediana", "pequeña"};
 
 static int tipoDeLetra(char c) { return c == 'G' ? 0 : c == 'M' ? 1 : c == 'P' ? 2 : -1; }
 
-// ---------- Consola: una línea por evento (el spinner se borra antes de escribir) ----------
+// Consola: una línea por evento (el spinner se borra antes de escribir)
 static std::mutex g_consola;
 
 static std::string fmt(const char* f, ...) {
@@ -69,7 +69,7 @@ static void log(const char* quien, const std::string& msg) {
     std::fflush(stdout);
 }
 
-// ---------- Hilo 1: cámara frontal -> coordenadas del robot ----------
+// Hilo 1: cámara frontal -> coordenadas del robot 
 struct Frontal {
     std::optional<Point> ficha;                  // robot mm
     std::array<std::optional<Point>, 3> bases;   // robot mm (grande, mediana, pequeña)
@@ -96,7 +96,7 @@ static Frontal hilo1(CamaraFrontal& cam, const AffineTransform& T) {
     return r;
 }
 
-// ---------- Hilo 2: visión estéreo -> letras (la primera es la ficha a recoger) ----------
+// Hilo 2: visión estéreo -> letras (la primera es la ficha a recoger)
 static std::string hilo2(const EstereoConfig& cfg) {
     log("[hilo 2]", "script 2 (visión estéreo) ejecutándose...");
     char tipos[ESTEREO_MAX_PIEZAS + 1];
@@ -108,7 +108,7 @@ static std::string hilo2(const EstereoConfig& cfg) {
     return std::string(tipos, static_cast<size_t>(n));
 }
 
-// ---------- Hilo 3: robot.py (Python) por pipes; el lector junta sus eventos ----------
+// Hilo 3: robot.py (Python) por pipes, el lector junta sus eventos
 class Robot {
 public:
     Robot(const std::string& python, const std::string& script) {
@@ -142,7 +142,7 @@ public:
             throw std::runtime_error("robot.py ya no recibe órdenes");
     }
 
-    // Espera un evento ("LISTO", "DEPOSITANDO", "OK", "FIN"); ERROR o cierre -> excepción.
+    // Espera un evento ("LISTO", "DEPOSITANDO", "OK", "FIN") - ERROR o cierre -> excepción.
     void esperar(const std::string& nombre, std::chrono::seconds max) {
         std::unique_lock<std::mutex> lk(m_);
         if (!cv_.wait_for(lk, max, [&] { return !eventos_.empty() || cerrado_; }))
@@ -193,8 +193,7 @@ private:
     bool cerrado_ = false;
 };
 
-// ---------- Scheduler ----------
-
+// Scheduler
 // Espera a que terminen los hilos 1 y 2 mostrando un spinner.
 template <class A, class B>
 static void esperarDatos(A& f1, B& f2) {
