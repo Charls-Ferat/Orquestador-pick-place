@@ -88,9 +88,5 @@ Sin cámaras, con las fotos de prueba que vienen en `prueba/`:
 
 ## Notas
 
-- Las fotos deben ser de **1600×1200** (UXGA de las ESP32-CAM). Si cambias la
+- Las fotos deben ser de **1600×1200** (UXGA de las ESP32-CAM). Si cambia la
   resolución de las cámaras hay que regenerar `generado/` en MATLAB.
-- No muevas la carpeta después de compilar con CMake: la ruta de
-  `python/pedir_imagenes.py` queda guardada. Si la mueves, vuelve a compilar.
-- Si tu programa ya enlaza otra biblioteca de MATLAB Coder (p. ej. la de tokens), usa
-  `-DESTEREO_SIN_RUNTIME_MATLAB=ON` para no repetir `rt_nonfinite`.
