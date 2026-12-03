@@ -45,7 +45,7 @@ def evento(nombre, **extra):
     _protocolo.flush()
 
 
-# ---- Robot simulado (sólo lo que se usa del SDK) --------------------------------------
+# Robot simulado (responde unicamente por terminal sin llamar al robot)
 class BrazoSimulado:
     connected = True
 
@@ -73,7 +73,7 @@ class BrazoSimulado:
         return 0
 
 
-# ---- Movimiento (de charly_test4.py) ----------------------------------------------------
+# Movimiento 
 def check(arm, accion, resultado=0):
     estado, codigos = arm.get_err_warn_code()
     if estado != 0:
